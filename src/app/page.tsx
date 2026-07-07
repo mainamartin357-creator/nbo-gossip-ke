@@ -1,12 +1,5 @@
-const categories = [
-  "Celebrities",
-  "Music",
-  "Influencers",
-  "TV & Film",
-  "Relationships",
-  "Lifestyle",
-  "Viral",
-];
+import SiteHeader from "@/components/site-header";
+import SiteFooter from "@/components/site-footer";
 
 const latestStories = [
   {
@@ -49,56 +42,7 @@ const trendingStories = [
 export default function Home() {
   return (
     <main className="min-h-screen bg-zinc-50 text-zinc-950">
-      <div className="bg-fuchsia-700 text-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 text-sm sm:px-6 lg:px-8">
-          <p>Kenya&apos;s entertainment and trending news platform</p>
-          <p className="hidden sm:block">Nairobi • Kenya • Trending</p>
-        </div>
-      </div>
-
-      <header className="border-b border-zinc-200 bg-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-5 sm:px-6 lg:px-8">
-          <a href="#" className="flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-fuchsia-700 text-xl font-black text-white">
-              N
-            </div>
-
-            <div>
-              <p className="text-3xl font-black tracking-tight">
-                NBO <span className="text-fuchsia-700">Gossip</span>
-              </p>
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-zinc-500">
-                Nairobi is talking
-              </p>
-            </div>
-          </a>
-
-          <button
-            type="button"
-            className="rounded-full border border-zinc-300 px-5 py-2 text-sm font-bold transition hover:border-fuchsia-700 hover:text-fuchsia-700"
-          >
-            Search
-          </button>
-        </div>
-
-        <nav className="border-t border-zinc-100">
-          <div className="mx-auto flex max-w-7xl gap-6 overflow-x-auto px-4 py-3 text-sm font-bold sm:px-6 lg:px-8">
-            <a href="#" className="whitespace-nowrap text-fuchsia-700">
-              Home
-            </a>
-
-            {categories.map((category) => (
-              <a
-                key={category}
-                href="#latest"
-                className="whitespace-nowrap transition hover:text-fuchsia-700"
-              >
-                {category}
-              </a>
-            ))}
-          </div>
-        </nav>
-      </header>
+      <SiteHeader />
 
       <section className="border-b border-fuchsia-200 bg-fuchsia-50">
         <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3 sm:px-6 lg:px-8">
@@ -280,58 +224,7 @@ export default function Home() {
         </aside>
       </section>
 
-      <footer className="bg-zinc-950 text-zinc-300">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-3 lg:px-8">
-          <div>
-            <p className="text-2xl font-black text-white">
-              NBO <span className="text-fuchsia-500">Gossip</span>
-            </p>
-
-            <p className="mt-3 max-w-sm leading-7 text-zinc-400">
-              Kenyan entertainment news covering celebrities, music,
-              influencers, television, lifestyle, and viral conversations.
-            </p>
-          </div>
-
-          <div>
-            <p className="font-black text-white">Categories</p>
-
-            <div className="mt-3 grid grid-cols-2 gap-2 text-sm">
-              {categories.slice(0, 6).map((category) => (
-                <a key={category} href="#latest" className="hover:text-white">
-                  {category}
-                </a>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <p className="font-black text-white">Information</p>
-
-            <div className="mt-3 grid gap-2 text-sm">
-              <a href="#" className="hover:text-white">
-                About us
-              </a>
-              <a href="#" className="hover:text-white">
-                Contact
-              </a>
-              <a href="#" className="hover:text-white">
-                Editorial policy
-              </a>
-              <a href="#" className="hover:text-white">
-                Corrections
-              </a>
-              <a href="#" className="hover:text-white">
-                Privacy
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div className="border-t border-white/10 px-4 py-5 text-center text-sm text-zinc-500">
-          © 2026 NBO Gossip. All rights reserved.
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }
